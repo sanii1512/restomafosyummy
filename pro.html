@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Beranda — Mafos Yummio</title>
+<link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Great+Vibes&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+:root {
+  /* Warm Nude Palette */
+  --blush: #D7BDB0;
+  --soft-cream: #E3D5CA;
+  --ivory: #F5EBE1;
+  --taupe: #D6CCC2;
+  --mist: #EDEEE9;
+
+  /* Main Colors */
+  --eagle: #b89f93;
+  --eagle-mid: #cdbdb2;
+  --eagle-dark: #c7b8ae;
+  --eagle-deep: #b4a49a;
+
+  --grey: #D6CCC2;
+  --grey-light: #F5EBE1;
+  --grey-dark: #9e9188;
+
+  --cream: #fffaf6;
+  --cream-dim: #E3D5CA;
+
+  --script: 'Imperial Script','Great Vibes',cursive;
+  --body: 'DM Sans',sans-serif;
+}
+
+*,*::before,*::after{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:var(--body);
+  padding-top: 110px ;
+  
+
+  color:#6f6259;
+  overflow-x:hidden;
+  
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{
+  width:5px;
+}
+
+::-webkit-scrollbar-track{
+  background:#F5EBE1;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#D7BDB0;
+  border-radius:3px;
+}
+
+/* ── NAVBAR ── */
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:200;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0 52px;
+  height:76px;
+
+  background:rgba(245,235,225,0.72);
+
+  backdrop-filter:blur(20px);
+
+  border-bottom:1px solid rgba(183,161,148,0.15);
+
+  box-shadow:0 4px 25px rgba(0,0,0,0.04);
+
+  transition:height .3s ease;
+}
+
+nav.scrolled{
+  height:62px;
+}
+
+/* Logo 3D */
+.logo-wrap{
+  perspective:600px;
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  gap:14px;
+
+  text-decoration:none;
+}
+
+.logo-3d{
+  width:48px;
+  height:48px;
+
+  position:relative;
+
+  transform-style:preserve-3d;
+
+  transition:transform .7s cubic-bezier(.22,1,.36,1);
+}
+
+.logo-wrap:hover .logo-3d,
+.logo-3d.popped{
+  transform:rotateY(360deg) scale(1.15);
+}
+
+.logo-face{
+  position:absolute;
+  inset:0;
+
+  border-radius:14px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  overflow:hidden;
+
+  border:1.5px solid rgba(183,161,148,0.22);
+
+  background:rgba(255,255,255,0.45);
+
+  backdrop-filter:blur(10px);
+}
+
+.logo-face img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:none;
+}
+
+.logo-upload{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  cursor:pointer;
+  z-index:5;
+}
+
+.logo-init{
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:#9e9188;
+  text-align:center;
+  line-height:1.4;
+}
+
+/* Glow ring */
+.logo-3d.glow::after{
+  content:'';
+
+  position:absolute;
+  inset:-6px;
+
+  border-radius:20px;
+
+  border:2px solid #D7BDB0;
+
+  box-shadow:
+    0 0 20px rgba(215,189,176,0.35),
+    0 0 40px rgba(215,189,176,0.15);
+
+  animation:glowPulse .8s ease forwards;
+}
+
+@keyframes glowPulse{
+  0%{
+    opacity:1;
+    transform:scale(1);
+  }
+
+  100%{
+    opacity:0;
+    transform:scale(1.4);
+  }
+}
+
+/* Logo Name */
+.logo-name{
+  font-family:var(--script);
+  font-size:34px;
+  color:#8b7568;
+  line-height:1;
+
+  text-shadow:1px 2px 8px rgba(255,255,255,.4);
+}
+
+
+
+
+
+/* Right */
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+
+
+/* Badge */
+.cart-badge{
+  position:absolute;
+  top:-5px;
+  right:-5px;
+
+  width:17px;
+  height:17px;
+
+  background:#D7BDB0;
+
+  border-radius:50%;
+
+  font-size:9px;
+  font-weight:700;
+
+  color:white;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Button */
+.btn-masuk{
+  padding:9px 22px;
+
+  background:#D7BDB0;
+  color:#fff;
+
+  font-family:var(--body);
+  font-size:11px;
+  font-weight:700;
+
+  letter-spacing:1px;
+  text-transform:uppercase;
+
+  border:none;
+  border-radius:12px;
+
+  cursor:pointer;
+
+  transition:all .25s ease;
+
+  box-shadow:0 6px 18px rgba(215,189,176,.35);
+}
+
+.btn-masuk:hover{
+  background:#c9ab9d;
+  transform:translateY(-2px);
+}
+
+/* Responsive */
+@media(max-width:900px){
+
+  nav{
+    padding:0 24px;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+}
+
+/* CSS */
+.bottom-nav {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  
+  width: 330px;
+  height: 74px;
+
+  /* Fallback dulu, blur nimpa kalau support */
+  background: rgba(255,255,255,0.75);
+  
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+
+  /* Kalau browser support backdrop-filter, bg jadi transparan */
+  @supports (-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)) {
+    background: rgba(255,255,255,0.22);
+  }
+
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 999px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  padding: 0 12px;
+
+  box-shadow:
+    0 10px 35px rgba(0,0,0,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+
+  z-index: 9999;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.nav-item{
+  width:88px;
+  height:58px;
+
+  border:none;
+  outline:none;
+
+  background:transparent;
+
+  border-radius:999px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  position:relative;
+
+  cursor:pointer;
+
+  transition:.35s cubic-bezier(.22,1,.36,1);
+
+  color:#8d7769;
+}
+
+.nav-icon{
+  font-size:22px;
+
+  transition:.35s cubic-bezier(.22,1,.36,1);
+}
+
+.nav-text{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.7px;
+
+  margin-top:2px;
+
+  opacity:.75;
+
+  transition:.3s;
+}
+
+.nav-item.active{
+  background:linear-gradient(
+  135deg,
+  rgba(215,189,176,.95),
+  rgba(227,213,202,.95)
+  );
+
+  color:white;
+
+  transform:translateY(-18px);
+
+  box-shadow:
+  0 12px 25px rgba(215,189,176,.35);
+}
+
+.nav-item.active .nav-icon{
+  transform:scale(1.15);
+}
+
+.nav-item.active .nav-text{
+  opacity:1;
+}
+
+.nav-item.active::before{
+  content:'';
+
+  position:absolute;
+  inset:-2px;
+
+  border-radius:999px;
+
+  background:linear-gradient(
+  135deg,
+  rgba(255,255,255,.4),
+  transparent
+  );
+
+  opacity:.5;
+
+  z-index:-1;
+}
+
+.nav-item:hover .nav-icon{
+  transform:translateY(-2px) scale(1.08);
+}
+/* =========================
+   WRAPPER
+========================= */
+
+.food-wrapper{
+  display:flex;
+  gap:16px;
+
+  overflow-x:auto;
+  overflow-y:hidden;
+
+  padding:30px 18px;
+
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+
+  /* INI KUNCINYA */
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(18px);
+
+  border-top: 1px solid rgba(255,255,255,0.4);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+
+  border-radius: 25px;
+}
+
+.food-wrapper::-webkit-scrollbar{
+  display:none;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.food-card {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  position: relative;
+
+  width: 190px;
+  height: 340px;
+
+  border-radius: 32px;
+  overflow: hidden;
+
+  background: linear-gradient(180deg, #fffaf7, #f1e5dd);
+
+  /* Ganti ini — shadow hitam jadi warm tone */
+  box-shadow: 0 15px 35px rgba(180, 140, 120, 0.15);
+
+  transition: .5s cubic-bezier(.22,1,.36,1);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+/* Hover shadow juga diganti */
+.food-card:hover {
+  transform:
+    perspective(1000px)
+    rotateX(8deg)
+    rotateY(-8deg)
+    translateY(-8px);
+
+  box-shadow: 0 30px 50px rgba(180, 140, 120, 0.22);
+}
+
+/* =========================
+   PLATE IMAGE
+========================= */
+  /* =========================
+   BOX 3D
+========================= */
+
+.food-box{
+  position:absolute;
+
+  width:220px;
+  height:220px;
+
+  top:10px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  perspective:1400px;
+
+  pointer-events:none;
+  overflow: hidden; 
+}
+
+/* BOX */
+
+/* BOX IMAGE */
+.box-close,
+.box-open{
+  position:absolute;
+  
+  width:200px;
+
+  z-index:3;
+
+  transition:
+    all .8s cubic-bezier(.22,1,.36,1);
+
+  filter:
+    drop-shadow(0 14px 18px rgba(0,0,0,.18));
+}
+
+/* OPEN DEFAULT */
+.box-open{
+  opacity:0;
+
+  transform:
+    scale(.85)
+    translateY(20px);
+}
+
+/* ACTIVE */
+.food-card.active .box-close{
+  opacity:0;
+
+  transform:
+    scale(.7)
+    translateY(-20px);
+}
+
+.food-card.active .box-open{
+  opacity:1;
+
+  transform:
+    scale(1)
+    translateY(0);
+}
+/* ISI */
+.food-inside{
+  position:absolute;
+
+  width:100%;
+  height:100%;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* MAKANAN */
+.food-3d{
+  width:190px;
+
+  opacity:0;
+
+  position:absolute;
+
+  top:-5;
+
+  transform:
+    translateY(100px)
+    scale(.3);
+
+  transition:
+    transform .9s cubic-bezier(.22,1,.36,1),
+    opacity .6s;
+
+  filter:
+    drop-shadow(0 30px 30px rgba(0,0,0,.28));
+    z-index:10;
+}
+
+/* =========================
+   ACTIVE
+========================= */
+
+
+
+.food-card.active .food-3d{
+
+  opacity:1;
+
+  transform:
+    translateY(-30px)
+    scale(1);
+
+  animation:
+    floatFood 3s ease-in-out infinite;
+}
+.food-card:not(.active) .food-3d {
+  opacity: 0 !important;
+  filter: drop-shadow(0 0 0 transparent) !important;
+  transform: translateY(200px) scale(.1) !important; /* dorong jauh ke bawah */
+  animation: none !important;
+  transition: 
+    opacity .08s ease,
+    filter .08s ease,
+    transform .08s ease !important; /* semua serempak .08s */
+}
+/* FLOAT */
+@keyframes floatFood{
+
+  0%{
+    transform:translateY(-5px);
+  }
+
+  50%{
+    transform:translateY(-15px);
+  }
+
+  100%{
+    transform:translateY(-5px);
+  }
+
+}
+
+
+
+
+/* =========================
+   MAIN FOOD PNG
+========================= */
+
+
+
+/* PAS HOVER */
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.food-content{
+  position:relative;
+
+  z-index:1;
+
+  width:100%;
+
+  padding:18px;
+  bottom: 12px;
+  left: 0;
+  text-align:center;
+  transition: .5s cubic-bezier(.22,1,.36,1);
+}
+
+
+/* TITLE */
+.food-title{
+  font-size:19px;
+
+  color:#6f5648;
+
+  font-family:'Georgia',serif;
+}
+
+/* PRICE */
+.food-price{
+  margin-top:6px;
+
+  font-size:14px;
+  font-weight:700;
+
+  color:#c79e7d;
+}
+
+/* =========================
+   BUTTON AREA
+========================= */
+
+.food-action{
+  margin-top:16px;
+
+  display:flex;
+  gap:10px;
+  z-index: 3;
+  opacity:1;
+
+  transform:translateY(20px);
+
+  transition:.45s;
+}
+
+/* BUTTON MUNCUL */
+
+
+/* CART */
+.cart-food{
+  width:45px;
+  height:42px;
+
+  border:none;
+
+  border-radius:16px;
+
+  background:#ead8cd;
+
+  color:#8d7769;
+
+  font-size:19px;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.cart-food:hover{
+  transform:scale(1.08);
+}
+
+/* BUY */
+.buy-food{
+  flex:1;
+ height: 40px;
+  border:none;
+
+  border-radius:16px;
+
+  background:#c79e7d;
+
+  color:white;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.buy-food:hover{
+  background:#b88f6f;
+}
+
+
+/* tentang kami */
+/* ABOUT */
+#tentang{
+  position:relative;
+
+  padding:90px 18px 120px;
+
+  overflow:hidden;
+
+  scroll-margin-top:120px;
+
+  background:
+  linear-gradient(
+  180deg,
+  #fffaf6 0%,
+  #f7efe8 45%,
+  #f2e4d9 100%
+  );
+}
+
+/* BLUR BG */
+#tentang::before{
+  content:'';
+
+  position:absolute;
+
+  width:260px;
+  height:260px;
+
+  background:#e8cfc1;
+
+  border-radius:50%;
+
+  top:-80px;
+  left:-70px;
+
+  filter:blur(90px);
+
+  opacity:.45;
+}
+
+#tentang::after{
+  content:'';
+
+  position:absolute;
+
+  width:220px;
+  height:220px;
+
+  background:#d8b8a8;
+
+  border-radius:50%;
+
+  bottom:-70px;
+  right:-50px;
+
+  filter:blur(90px);
+
+  opacity:.35;
+}
+
+/* CARD */
+.about-box{
+  position:relative;
+  z-index:2;
+
+  background:rgba(255,255,255,.45);
+
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,.35);
+
+  border-radius:34px;
+
+  padding:42px 28px;
+
+  text-align:center;
+
+  box-shadow:
+  0 10px 40px rgba(0,0,0,.06);
+}
+
+/* MINI */
+.about-mini{
+  font-size:12px;
+  letter-spacing:3px;
+
+  color:#c79e7d;
+
+  font-weight:700;
+
+  text-transform:uppercase;
+}
+
+/* TITLE */
+.about-title{
+  margin-top:12px;
+
+  font-size:42px;
+
+  font-family:var(--script);
+
+  color:#8b7568;
+}
+
+/* TEXT */
+.about-text{
+  margin-top:18px;
+
+  font-size:13px;
+  line-height:1.9;
+
+  color:#8c8077;
+}
+
+/* ICON */
+.about-decoration{
+  margin-top:22px;
+
+  font-size:22px;
+
+  opacity:.7;
+}
+
+/* INFO */
+.about-info{
+  margin-top:28px;
+
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+
+  align-items:center;
+}
+
+.info-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  padding:11px 18px;
+
+  border-radius:999px;
+
+  background:rgba(255,255,255,.55);
+
+  color:#8b7568;
+
+  font-size:13px;
+  font-weight:500;
+
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+  0 4px 16px rgba(0,0,0,.04);
+}
+
+.info-item i{
+  color:#c79e7d;
+  font-size:15px;
+}
+/* PROMO */
+.promo-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-bottom:12px;
+  padding:0 6px;
+}
+
+.promo-title{
+  font-size:16px;
+  font-weight:700;
+  color:#6f5648;
+}
+
+.promo-timer{
+  font-size:12px;
+  font-weight:700;
+  color:#8b7568;
+
+  background:rgba(215,189,176,0.25);
+  padding:6px 10px;
+  border-radius:999px;
+}
+
+.promo-section{
+  margin:30px 14px;
+  padding:20px 12px 30px;
+
+  background:rgba(255,255,255,0.20);
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:30px;
+
+  box-shadow:
+    0 12px 40px rgba(0,0,0,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.35);
+
+  position:relative;
+  overflow:hidden;
+}
+.img-pjg{
+  width: 410px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 0 20px;
+}
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+.promo-diskon{
+  height:32px;
+  padding:0 16px;
+
+  border-radius:999px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:linear-gradient(
+    135deg,
+    #d7bdb0,
+    #c79e7d
+  );
+
+  color:white;
+
+  font-size:13px;
+  font-weight:700;
+
+  box-shadow:
+    0 6px 16px rgba(199,158,125,.25);
+}
+.popup-overlay{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,.35);
+
+  display:none;
+
+  align-items:center;
+  justify-content:center;
+
+  z-index:9999;
+}
+
+.popup-box{
+  width:320px;
+
+  background:white;
+
+  border-radius:28px;
+
+  padding:28px;
+
+  text-align:center;
+
+  animation:popup .3s ease;
+}
+
+.popup-box h3{
+  font-size:24px;
+  color:#7b6457;
+}
+
+.popup-box p{
+  margin-top:10px;
+
+  font-size:14px;
+
+  color:#8f8177;
+}
+
+.popup-btns{
+  display:flex;
+
+  gap:10px;
+
+  margin-top:24px;
+}
+
+.popup-btns button{
+  flex:1;
+
+  height:46px;
+
+  border:none;
+
+  border-radius:16px;
+
+  cursor:pointer;
+
+  font-weight:700;
+}
+
+.popup-btns button:first-child{
+  background:#eee;
+}
+
+.popup-btns button:last-child{
+  background:#c79e7d;
+
+  color:white;
+}
+
+/* =========================
+   CART POPUP
+========================= */
+
+
+/* =========================
+   CART POPUP NEW
+========================= */
+
+.cart-popup{
+  position:fixed;
+  left:50%;
+  bottom:-100%;
+  transform:translateX(-50%);
+
+  width:92%;
+  max-width:420px;
+
+  background:#fffaf6;
+
+  border-radius:32px 32px 0 0;
+
+  padding:22px;
+
+  z-index:99999;
+
+  box-shadow:
+  0 -10px 40px rgba(0,0,0,.12);
+
+  transition:.45s cubic-bezier(.22,1,.36,1);
+}
+
+.cart-popup.active{
+  bottom:0;
+}
+
+.cart-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  margin-bottom:18px;
+}
+
+.cart-header h2{
+  font-size:22px;
+  color:#7b6457;
+}
+
+.close-cart{
+  width:38px;
+  height:38px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:#f1e3d9;
+
+  font-size:18px;
+
+  cursor:pointer;
+}
+
+.cart-items{
+  max-height:260px;
+  overflow:auto;
+}
+
+.cart-item{
+  background:white;
+
+  border-radius:20px;
+
+  padding:14px;
+
+  margin-bottom:12px;
+
+  box-shadow:
+  0 6px 18px rgba(0,0,0,.05);
+}
+
+.cart-item-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.cart-item h4{
+  font-size:16px;
+  color:#5c4639;
+}
+
+.cart-item p{
+  margin-top:6px;
+  color:#b07d61;
+  font-weight:700;
+}
+
+.qty-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  margin-top:12px;
+}
+
+.qty-btn{
+  width:32px;
+  height:32px;
+
+  border:none;
+
+  border-radius:10px;
+
+  background:#f3e4da;
+
+  font-size:18px;
+
+  cursor:pointer;
+}
+
+.total-box{
+  margin-top:18px;
+
+  padding-top:16px;
+
+  border-top:1px dashed #d8b8a8;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.total-box h3{
+  font-size:16px;
+  color:#7b6457;
+}
+
+.total-price{
+  font-size:24px;
+  font-weight:800;
+
+  color:#c79e7d;
+}
+
+.order-btn{
+  width:100%;
+  height:54px;
+
+  margin-top:18px;
+
+  border:none;
+
+  border-radius:18px;
+
+  background:#c79e7d;
+
+  color:white;
+
+  font-size:16px;
+  font-weight:700;
+
+  cursor:pointer;
+}
+/* POPUP LOGOUT */
+.popup-overlay{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,.25);
+
+  backdrop-filter:blur(6px);
+
+  display:none;
+
+  align-items:center;
+  justify-content:center;
+
+  z-index:9999;
+}
+
+.popup-box{
+  width:320px;
+
+  background:rgba(255,255,255,.88);
+
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,.4);
+
+  border-radius:28px;
+
+  padding:28px 24px;
+
+  text-align:center;
+
+  box-shadow:
+  0 15px 40px rgba(0,0,0,.12);
+}
+
+.popup-box h3{
+  font-family:var(--script);
+
+  font-size:42px;
+
+  color:#8b7568;
+
+  margin-bottom:10px;
+}
+
+.popup-box p{
+  font-size:14px;
+
+  color:#8f8178;
+
+  margin-bottom:24px;
+}
+
+.popup-btns{
+  display:flex;
+  gap:12px;
+}
+
+.popup-btns button{
+  flex:1;
+
+  height:48px;
+
+  border:none;
+
+  border-radius:14px;
+
+  cursor:pointer;
+
+  font-weight:700;
+
+  transition:.25s;
+}
+
+.popup-btns button:first-child{
+  background:#ece3dc;
+
+  color:#8b7568;
+}
+
+.popup-btns button:last-child{
+  background:#D7BDB0;
+
+  color:white;
+}
+
+.popup-btns button:hover{
+  transform:translateY(-2px);
+}
+/* WARNING LOGIN */
+.login-warning{
+  position:fixed;
+  inset:0;
+
+  background:rgba(0,0,0,.28);
+
+  backdrop-filter:blur(6px);
+
+  display:none;
+
+  align-items:center;
+  justify-content:center;
+
+  z-index:9999;
+}
+
+.login-warning-box{
+  width:320px;
+
+  background:rgba(255,255,255,.92);
+
+  border-radius:28px;
+
+  padding:28px 24px;
+
+  text-align:center;
+
+  box-shadow:
+  0 15px 40px rgba(0,0,0,.12);
+}
+
+.login-warning-box h3{
+  font-family:var(--script);
+
+  font-size:42px;
+
+  color:#8b7568;
+
+  margin-bottom:8px;
+}
+
+.login-warning-box p{
+  font-size:14px;
+
+  color:#8f8178;
+
+  line-height:1.6;
+
+  margin-bottom:22px;
+}
+
+.warning-buttons{
+  display:flex;
+  gap:12px;
+}
+
+.warning-buttons button{
+  flex:1;
+
+  height:48px;
+
+  border:none;
+
+  border-radius:14px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:.25s;
+}
+
+.warning-buttons button:first-child{
+  background:#ece3dc;
+
+  color:#8b7568;
+}
+
+.warning-buttons button:last-child{
+  background:#D7BDB0;
+
+  color:white;
+}
+
+.warning-buttons button:hover{
+  transform:translateY(-2px);
+}
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+.old-price {
+  font-size: 11px;
+  color: #bba898;
+  text-decoration: line-through;
+  font-weight: 400;
+}
+/* LOADING SCREEN */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #F5EBE1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+
+.loading-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loading-logo {
+  font-family: var(--script);
+  font-size: 52px;
+  color: #8b7568;
+  text-shadow: 0 4px 16px rgba(255,255,255,.4);
+  animation: loadPulse 1.2s ease infinite alternate;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.loading-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #D7BDB0;
+  animation: dotBounce 1s ease infinite;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: .2s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: .4s;
+}
+
+.loading-sub {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #c79e7d;
+  font-weight: 700;
+}
+
+@keyframes loadPulse {
+  0%   { opacity: .6; transform: scale(.97); }
+  100% { opacity: 1;  transform: scale(1.03); }
+}
+
+@keyframes dotBounce {
+  0%, 100% { transform: translateY(0);   opacity: .4; }
+  50%       { transform: translateY(-8px); opacity: 1; }
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <!-- Logo 3D -->
+  <div class="logo-wrap" onclick="popLogo()">
+    <div class="logo-3d" id="logo3d">
+      <div class="logo-face">
+        <input type="file" class="logo-upload" accept="image/*" onchange="uploadLogo(event)" onclick="e=>e.stopPropagation()">
+        <img id="logo-img" src="logo.jpg" alt="Logo" style="display:block;">
+<span class="logo-init" id="logo-init" style="display:none;">
+  Logo<br>Kamu
+</span>
+      </div>
+    </div>
+    <span class="logo-name">Mafos Yummio</span>
+  </div>
+
+
+
+  <div class="nav-right">
+
+    <button class="btn-masuk" id="loginBtn">
+  Masuk
+</button>
+  </div>
+</nav>
+<div>
+  <img src="pjg.png" alt="" class="img-pjg">
+</div>
+
+ <!-- TEXT -->
+<!-- =========================
+   3D FOOD CARD
+========================= -->
+<section class="promo-section">
+<div class="promo-header">
+
+  <div style="display:flex;align-items:center;gap:10px;">
+
+    <div class="promo-diskon">
+      -15%
+    </div>
+
+    <div class="promo-title">
+      <h2><b>🔥 PROMO HARI INI</b></h2>
+    </div>
+
+  </div>
+
+  <div class="promo-timer" id="timer1">
+    ⏳ 00:00:00
+  </div>
+
+</div>
+<div class="food-wrapper">
+
+  <!-- CARD 1 -->
+  <!-- CARD 1 -->
+<div class="food-card">
+
+  <div class="food-box">
+
+    <!-- BOX CLOSE -->
+    <img src="close.png" class="box-close">
+
+    <!-- BOX OPEN -->
+    <img src="open.png" class="box-open">
+
+    <!-- FOOD -->
+    <div class="food-inside">
+
+      <img src="c1.png" class="food-3d">
+
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+  <div class="food-content">
+
+    <h3 class="food-title">
+      Butterfly Delight Combo
+    </h3>
+
+    <div class="food-price">
+      <span class="old-price">Rp 60.000</span>
+            <span class="new-price">Rp 38.250 </span>
+
+    </div>
+
+    <div class="food-action">
+
+
+
+
+     <button class="buy-food"
+     onclick="buyProduct(this)">
+  Beli
+</button>
+
+    </div>
+
+  </div>
+
+</div>
+  
+   <!-- CARD 2-->
+   <div class="food-card">
+
+  <div class="food-box">
+
+    <!-- BOX CLOSE -->
+    <img src="close.png" class="box-close">
+
+    <!-- BOX OPEN -->
+    <img src="open.png" class="box-open">
+
+    <!-- FOOD -->
+    <div class="food-inside">
+
+      <img src="c2.png" class="food-3d">
+
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+  <div class="food-content">
+
+    <h3 class="food-title">
+      midnight cafe duo set
+    </h3>
+
+    <div class="food-price">
+            <span class="old-price">Rp 57.000</span>
+
+            <span class="new-price">Rp 25.000 </span>
+
+    </div>
+
+    <div class="food-action">
+
+
+
+     <button class="buy-food"
+      onclick="buyProduct(this)">
+  Beli
+</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+     <!-- CARD 3-->
+   <div class="food-card">
+
+  <div class="food-box">
+
+    <!-- BOX CLOSE -->
+    <img src="close.png" class="box-close">
+
+    <!-- BOX OPEN -->
+    <img src="open.png" class="box-open">
+
+    <!-- FOOD -->
+    <div class="food-inside">
+
+      <img src="pb.png" class="food-3d">
+
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+  <div class="food-content">
+
+    <h3 class="food-title">
+      Ramen Combo Dubai
+    </h3>
+
+    <div class="food-price">
+            <span class="old-price">Rp 61.000</span>
+
+            <span class="new-price"> Rp 25.000</span>
+
+
+    </div>
+
+    <div class="food-action">
+
+      
+
+      <button class="buy-food"
+     onclick="buyProduct(this)">
+  Beli
+</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+     <!-- CARD 4-->
+    <div class="food-card">
+
+  <div class="food-box">
+
+    <!-- BOX CLOSE -->
+    <img src="close.png" class="box-close">
+
+    <!-- BOX OPEN -->
+    <img src="open.png" class="box-open">
+
+    <!-- FOOD -->
+    <div class="food-inside">
+
+      <img src="c3.png" class="food-3d">
+
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+  <div class="food-content">
+
+    <h3 class="food-title">
+      Sea Breeze Cafe Platter
+    </h3>
+
+    <div class="food-price">
+            <span class="old-price">Rp 67.000</span>
+
+      <span class="new-price">Rp 25.000 </span>
+      
+    </div>
+
+    <div class="food-action">
+
+
+
+   <button class="buy-food"
+    onclick="buyProduct(this)">
+  Beli
+</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+  
+</div>
+</section>
+
+
+  
+<!-- TENTANG KAMI -->
+<section id="tentang">
+
+  <div class="about-box">
+
+    <span class="about-mini">
+      Tentang Kami
+    </span>
+
+    <h2 class="about-title">
+      Mafos Yummio
+    </h2>
+
+    <p class="about-text">
+      Mafos Yummio hadir dengan berbagai makanan,
+      minuman, dan dessert premium dengan tampilan
+      aesthetic modern serta rasa lezat untuk
+      menemani harimu setiap saat.
+    </p>
+
+    <div class="about-decoration">
+      ✦ ☕ 🍰 ✦
+    </div>
+
+    <!-- INFO -->
+    <div class="about-info">
+
+      <div class="info-item">
+        <i class="bi bi-geo-alt"></i>
+        korea selatan, incheon
+      </div>
+
+      <div class="info-item">
+        <i class="bi bi-clock"></i>
+        09.00 — 22.00
+      </div>
+
+      <div class="info-item">
+        <i class="bi bi-instagram"></i>
+        @mafosyummio
+      </div>
+
+      <div class="info-item">
+        <i class="bi bi-telephone"></i>
+        +62 858 7232 0232
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- HTML -->
+
+<div class="bottom-nav">
+
+  <button class="nav-item"
+    onclick="window.location.href='index.html'">
+
+    <span class="nav-icon">
+      <i class="bi bi-house-fill"></i>
+    </span>
+
+    <span class="nav-text">Home</span>
+  </button>
+
+  <button class="nav-item"
+    onclick="window.location.href='product.html'">
+
+    <span class="nav-icon">
+      <i class="bi bi-bag-fill"></i>
+    </span>
+
+    <span class="nav-text">Produk</span>
+  </button>
+
+  <button class="nav-item active"
+    onclick="window.location.href='pro.html'">
+
+    <span class="nav-icon">
+      <i class="bi bi-megaphone-fill"></i>
+    </span>
+
+    <span class="nav-text">Promosi</span>
+  </button>
+
+</div>
+<!-- POPUP LOGIN -->
+<div class="popup-overlay" id="loginPopup">
+  <div class="popup-box">
+    <h3>Kamu belum login</h3>
+    <p>Login dulu yuk sebelum order ✨</p>
+
+    <div class="popup-btns">
+      <button onclick="closeLoginPopup()">Tidak</button>
+
+      <button onclick="fakeLogin()">
+        Oke
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- LOGIN POPUP -->
+<div class="popup-overlay" id="loginPopup">
+  <div class="popup-box">
+
+    <h3>Kamu belum login</h3>
+
+    <p>Login dulu yuk ✨</p>
+
+    <div class="popup-btns">
+
+      <button onclick="closeLoginPopup()">
+        Tidak
+      </button>
+
+      <button onclick="fakeLogin()">
+        Oke
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- CART POPUP -->
+<div class="cart-popup" id="cartPopup">
+
+  <div class="cart-header">
+    <h2>Pesanan Kamu</h2>
+
+    <button class="close-cart"
+    onclick="closeCart()">
+      ✕
+    </button>
+  </div>
+
+  <div class="cart-items"
+  id="cartItems"></div>
+
+  <div class="total-box">
+    <h3>Total</h3>
+
+    <div class="total-price"
+    id="totalPrice">
+      Rp0
+    </div>
+  </div>
+
+  <button class="order-btn"
+  onclick="sendWhatsApp()">
+    Lets Order 🍜
+  </button>
+
+</div>
+<!-- POPUP LOGOUT -->
+<div class="popup-overlay" id="logoutPopup">
+  <div class="popup-box">
+
+    <h3>Keluar?</h3>
+    <p>Kamu yakin ingin keluar?</p>
+
+    <div class="popup-btns">
+
+      <button onclick="closeLogout()">
+        Batal
+      </button>
+
+      <button onclick="logoutUser()">
+        Keluar
+      </button>
+
+    </div>
+
+  </div>
+</div>
+<!-- POPUP LOGIN DULU -->
+<div class="login-warning" id="loginWarning">
+
+  <div class="login-warning-box">
+
+    <h3>Oops!</h3>
+
+    <p>
+      Kamu harus login dulu untuk membeli produk.
+    </p>
+
+    <div class="warning-buttons">
+
+      <button onclick="closeWarning()">
+        Nanti
+      </button>
+
+      <button onclick="goLogin()">
+        Login
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- LOADING SCREEN -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-logo">Mafos Yummio</div>
+  <p class="loading-sub">Menyiapkan promo spesial untukmu...</p>
+  <div class="loading-dots">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<script>
+
+
+// Logo 3D pop
+function popLogo(){
+  const l=document.getElementById('logo3d');
+  l.classList.remove('popped','glow');
+  void l.offsetWidth;
+  l.classList.add('popped','glow');
+  setTimeout(()=>l.classList.remove('popped','glow'),900);
+}
+
+// Logo upload
+function uploadLogo(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const img=document.getElementById('logo-img');
+    img.src=ev.target.result;img.style.display='block';
+    document.getElementById('logo-init').style.display='none';
+    popLogo();
+  };
+  r.readAsDataURL(f);
+}
+
+// JS
+function goPage(el, page){
+
+  document.querySelectorAll('.nav-item')
+  .forEach(item=>item.classList.remove('active'));
+
+  el.classList.add('active');
+
+  // kasih waktu animasi jalan dulu
+  setTimeout(() => {
+    window.location.href = page;
+  }, 350);
+
+}
+
+
+// promo
+
+// OPEN BOX
+document.querySelectorAll('.food-card').forEach(card=>{
+
+  card.addEventListener('click', ()=>{
+
+    card.classList.toggle('active');
+
+  });
+
+});
+
+
+// CEK STATUS LOGIN
+const loginBtn = document.getElementById("loginBtn");
+
+// cek login
+function checkLogin() {
+
+  const isLogin = localStorage.getItem("isLogin");
+  const initial = localStorage.getItem("userInitial");
+
+  if (isLogin === "true") {
+
+    loginBtn.innerHTML = "Hallo, " + initial + "!";
+
+  } else {
+
+    loginBtn.innerHTML = "Masuk";
+
+  }
+}
+
+checkLogin();
+
+// klik tombol
+loginBtn.addEventListener("click", () => {
+
+  const isLogin = localStorage.getItem("isLogin");
+
+  // kalau belum login
+  if (isLogin !== "true") {
+
+    window.location.href = "form.html";
+
+  } else {
+
+    // tampilkan popup logout
+    document.getElementById("logoutPopup").style.display = "flex";
+
+  }
+
+});
+
+// tutup popup
+function closeLogout() {
+
+  document.getElementById("logoutPopup").style.display = "none";
+
+}
+
+// logout
+function logoutUser() {
+
+  localStorage.removeItem("isLogin");
+  localStorage.removeItem("userInitial");
+
+  loginBtn.innerHTML = "Masuk";
+
+  closeLogout();
+
+}
+// BELI BUUTON
+
+
+
+
+
+
+let cart = [];
+
+function buyProduct(button){
+
+  const card =
+  button.closest(".food-card");
+
+  const name =
+  card.querySelector(".food-title").innerText;
+
+  const priceText =
+  card.querySelector(".new-price")
+  .innerText;
+
+  const price =
+  parseInt(
+    priceText.replace(/[^\d]/g,'')
+  );
+
+  const existing =
+  cart.find(item => item.name === name);
+
+  if(existing){
+
+    existing.qty += 1;
+
+  } else {
+
+    cart.push({
+      name,
+      price,
+      qty:1
+    });
+
+  }
+
+  renderCart();
+
+  document.getElementById("cartPopup")
+  .classList.add("active");
+
+}
+
+function renderCart(){
+
+  let html = "";
+
+  let total = 0;
+
+  cart.forEach((item,index)=>{
+
+    total += item.price * item.qty;
+
+    html += `
+    
+    <div class="cart-item">
+
+      <div class="cart-item-top">
+
+        <h4>${item.name}</h4>
+
+        <strong>
+          Rp${(item.price * item.qty)
+          .toLocaleString("id-ID")}
+        </strong>
+
+      </div>
+
+      <p>
+        Rp${item.price.toLocaleString("id-ID")}
+      </p>
+
+      <div class="qty-box">
+
+        <button class="qty-btn"
+        onclick="changeQty(${index}, -1)">
+          -
+        </button>
+
+        <span>${item.qty}</span>
+
+        <button class="qty-btn"
+        onclick="changeQty(${index}, 1)">
+          +
+        </button>
+
+      </div>
+
+    </div>
+
+    `;
+
+  });
+
+  document.getElementById("cartItems")
+  .innerHTML = html;
+
+  document.getElementById("totalPrice")
+  .innerText =
+  "Rp" + total.toLocaleString("id-ID");
+
+}
+
+function changeQty(index, change){
+
+  cart[index].qty += change;
+
+  if(cart[index].qty <= 0){
+    cart.splice(index,1);
+  }
+
+  renderCart();
+
+}
+
+function closeCart(){
+
+  document.getElementById("cartPopup")
+  .classList.remove("active");
+
+}
+
+function sendWhatsApp(){
+
+  let text =
+`*Halo Mafos Yummio 🍜*
+Saya mau order ya kak:
+
+*Nama:*
+*Alamat:*
+*No HP:*
+
+*Detail Pesanan:*
+`;
+
+  let total = 0;
+  let qtyTotal = 0;
+
+  cart.forEach((item)=>{
+
+    const subtotal =
+    item.price * item.qty;
+
+    total += subtotal;
+
+    qtyTotal += item.qty;
+
+    text +=
+`- ${item.name} x${item.qty} = Rp${subtotal.toLocaleString("id-ID")}
+`;
+
+  });
+
+  text += `
+
+*Qty Total:* ${qtyTotal}
+
+*Total Bayar:* Rp${total.toLocaleString("id-ID")}
+
+*Metode Pembayaran:* Transfer / QRIS / e wallet
+
+*Catatan:*
+`;
+
+  window.open(
+`https://wa.me/6285147401322?text=${encodeURIComponent(text)}`,
+"_blank"
+  );
+
+}
+
+
+//apa aja
+function mustLogin() {
+
+  const isLogin = localStorage.getItem("isLogin");
+
+  if (isLogin !== "true") {
+
+    document.getElementById("loginWarning")
+    .style.display = "flex";
+
+    return false;
+  }
+
+  return true;
+}
+
+function closeWarning() {
+
+  document.getElementById("loginWarning")
+  .style.display = "none";
+
+}
+
+function goLogin() {
+
+  window.location.href = "form.html";
+
+}
+
+function buyProduct(button){
+
+  // CEK LOGIN
+  const isLogin =
+  localStorage.getItem("isLogin");
+
+  // kalau belum login
+  if(isLogin !== "true"){
+
+    document.getElementById("loginWarning")
+    .style.display = "flex";
+
+    return;
+  }
+
+  // LANJUT BELI
+  const card =
+  button.closest(".food-card");
+
+  const name =
+  card.querySelector(".food-title").innerText;
+
+  const priceText =
+  card.querySelector(".new-price")
+  .innerText;
+
+  const price =
+  parseInt(
+    priceText.replace(/[^\d]/g,'')
+  );
+
+  const existing =
+  cart.find(item => item.name === name);
+
+  if(existing){
+
+    existing.qty += 1;
+
+  } else {
+
+    cart.push({
+      name,
+      price,
+      qty:1
+    });
+
+  }
+
+  renderCart();
+
+  document.getElementById("cartPopup")
+  .classList.add("active");
+
+}
+// TIMER PROMO
+function startTimer(duration, elementId){
+
+  let timer = duration;
+
+  const el = document.getElementById(elementId);
+
+  setInterval(() => {
+
+    let hours =
+    Math.floor(timer / 3600);
+
+    let minutes =
+    Math.floor((timer % 3600) / 60);
+
+    let seconds =
+    timer % 60;
+
+    hours =
+    hours < 10 ? "0" + hours : hours;
+
+    minutes =
+    minutes < 10 ? "0" + minutes : minutes;
+
+    seconds =
+    seconds < 10 ? "0" + seconds : seconds;
+
+    el.innerHTML =
+    `⏳ ${hours}:${minutes}:${seconds}`;
+
+    if(timer > 0){
+      timer--;
+    }
+
+  }, 1000);
+
+}
+
+// 24 JAM
+startTimer(24 * 60 * 60, "timer1");
+
+// LOADING SCREEN
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const ls = document.getElementById('loadingScreen');
+    ls.classList.add('hide');
+    setTimeout(() => ls.remove(), 600);
+  }, 2000);
+});
+</script>
+</body>
+</html>
